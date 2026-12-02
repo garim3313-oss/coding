@@ -38,6 +38,7 @@ input[type=number],input[type=date]{width:100%;padding:10px;border:1px solid #d1
 .box h2{margin:0 0 6px;font-size:18px}
 .box p{margin:3px 0;font-size:14px;color:#374151}
 .f{margin-top:10px}
+textarea{width:100%;padding:10px;border:1px solid #d1d5db;border-radius:8px;font-size:15px;font-family:inherit;resize:vertical;min-height:70px}
 .btns{display:flex;gap:8px;margin-top:12px}
 .btns button{flex:1;padding:11px;border-radius:8px;border:1px solid #d1d5db;background:#fff;font-size:14px;cursor:pointer}
 .btns .del{background:#ef4444;color:#fff;border-color:#ef4444}
@@ -129,10 +130,12 @@ function openD(id){
   const x=data.find(v=>v.id===id);if(!x)return;curId=id;const d=dday(x.exp);
   $('dBox').innerHTML=(x.img?'<img id="dImg" src="'+x.img+'" alt="" style="cursor:pointer">':'')+(x.name?'<h2>'+esc(x.name)+'</h2>':'')+(x.exp?'<p>유효기간 '+esc(x.exp)+' <span class="dd '+d.c+'">'+d.t+'</span></p>':'')
    +'<div class="f"><input type="date" id="eE" value="'+esc(x.exp||'')+'"></div>'
-   +'<div class="btns"><button class="use" id="bUse">'+(x.used?'사용 취소':'사용 완료')+'</button><button class="del" id="bDel">삭제</button></div>';
+   +'<div class="btns"><button class="use" id="bUse">'+(x.used?'사용 취소':'사용 완료')+'</button><button class="del" id="bDel">삭제</button></div>'
+   +'<div class="f"><textarea id="eM" placeholder="메모">'+esc(x.memo||'')+'</textarea></div>';
   $('mDetail').classList.add('show');
   if($('dImg'))$('dImg').onclick=closeD;
   $('eE').onchange=()=>{x.exp=$('eE').value;save();closeD();render();st('유효기간을 '+(x.exp||'비움')+'(으)로 수정했어요.','#16a34a')};
+  $('eM').oninput=()=>{x.memo=$('eM').value;save()};
   $('bUse').onclick=()=>{x.used=!x.used;save();closeD();render()};
   $('bDel').onclick=()=>{$('mConfirm').classList.add('show')};
 }
